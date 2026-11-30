@@ -100,6 +100,10 @@ pytest
 
 A render takes about 30 seconds for a 30 second video (most of it is ffmpeg compositing).
 
+## Author
+
+Built by Saad Ali Khan, a full stack and AI engineer. Portfolio: [saadconsulting.tech](https://saadconsulting.tech). Available for freelance work on AI tooling, MCP servers and automation.
+
 ## Licence
 
 MIT
