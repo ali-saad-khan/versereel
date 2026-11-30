@@ -14,7 +14,7 @@ Built for a calm-poetry Shorts channel, where the same code produced over a hund
 ## Install
 
 ```bash
-pip install "versereel[mcp]"       # drop [mcp] if you do not need the MCP server
+pip install "versereel[mcp] @ git+https://github.com/ali-saad-khan/versereel"   # drop [mcp] if you do not need the MCP server
 ```
 
 You also need `ffmpeg` on your PATH. Fonts are looked up on your system and are not bundled; for Urdu install *Noto Nastaliq Urdu* (Debian/Ubuntu: `sudo apt install fonts-noto-extra`).

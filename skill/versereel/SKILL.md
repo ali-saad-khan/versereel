@@ -10,7 +10,7 @@ Makes text-only 1080x1920 videos: paper-and-watercolour background, the text fad
 ## Set up (once)
 
 ```
-pip install "versereel[mcp]"        # needs ffmpeg on PATH
+pip install "versereel[mcp] @ git+https://github.com/ali-saad-khan/versereel"   # needs ffmpeg on PATH
 versereel render --help
 ```
 
