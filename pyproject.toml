@@ -1,6 +1,6 @@
 [project]
 name = "versereel"
-version = "0.1.0"
+version = "0.1.1"
 description = "Turn poems and quotes into calm text-only vertical videos with original, royalty-free ambient music. Latin and right-to-left scripts (Urdu Nastaliq). CLI, Python API, MCP server and Claude Code skill."
 readme = "README.md"
 license = { text = "MIT" }
