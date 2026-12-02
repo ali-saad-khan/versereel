@@ -9,6 +9,8 @@ Turn a poem or quote into a calm, text-only vertical video (Shorts, Reels, TikTo
 
 [![versereel MCP server](https://glama.ai/mcp/servers/ali-saad-khan/versereel/badges/score.svg)](https://glama.ai/mcp/servers/ali-saad-khan/versereel)
 
+Listed in the [Awesome MCP Servers directory](https://mcpservers.org/servers/ali-saad-khan/versereel) and on [Glama](https://glama.ai/mcp/servers/ali-saad-khan/versereel). Case study: [saadconsulting.tech/projects/versereel-poem-video-toolkit](https://saadconsulting.tech/projects/versereel-poem-video-toolkit).
+
 <p align="center"><img src="https://raw.githubusercontent.com/ali-saad-khan/versereel/main/docs/demo.gif" alt="versereel demo" width="270"></p>
 
 Built for a calm-poetry Shorts channel, where the same code produced over a hundred videos before it was cleaned up and released.
