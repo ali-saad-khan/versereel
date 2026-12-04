@@ -1,12 +1,28 @@
 [project]
 name = "versereel"
-version = "0.1.2"
+version = "0.1.3"
 description = "Turn poems and quotes into calm text-only vertical videos with original, royalty-free ambient music. Latin and right-to-left scripts (Urdu Nastaliq). CLI, Python API, MCP server and Claude Code skill."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "pillow>=10", "soundfile>=0.12"]
 keywords = ["poetry", "shorts", "ambient-music", "mcp", "video", "urdu", "nastaliq", "royalty-free"]
+
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Video",
+  "Topic :: Multimedia :: Sound/Audio :: Sound Synthesis",
+]
+
+[project.urls]
+Homepage = "https://github.com/ali-saad-khan/versereel"
+Source = "https://github.com/ali-saad-khan/versereel"
+Issues = "https://github.com/ali-saad-khan/versereel/issues"
+Portfolio = "https://saadconsulting.tech/projects/versereel-poem-video-toolkit"
 
 [project.optional-dependencies]
 mcp = ["mcp>=1.2"]
