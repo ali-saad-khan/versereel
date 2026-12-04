@@ -8,6 +8,12 @@ from .bed import write_bed
 from .render import Poem, plan, render
 
 
+def _hints(read_only: bool, destructive: bool = False, idempotent: bool = True, open_world: bool = False) -> dict:
+    """Explicit MCP tool annotations (all four hints) so hosts can warn users before a call."""
+    return {"readOnlyHint": read_only, "destructiveHint": destructive,
+            "idempotentHint": idempotent, "openWorldHint": open_world}
+
+
 def build_server():
     try:                                         # mcp >= 2
         from mcp.server.mcpserver import MCPServer as _Server
@@ -16,7 +22,7 @@ def build_server():
 
     mcp = _Server("versereel")
 
-    @mcp.tool()
+    @mcp.tool(annotations=_hints(read_only=True))
     def check_environment() -> dict:
         """Report whether ffmpeg and the fonts needed for English and Urdu are available."""
         from .fonts import find_font
@@ -28,13 +34,14 @@ def build_server():
                 info[f"font_{lang}"] = f"MISSING: {e}"
         return info
 
-    @mcp.tool()
+    @mcp.tool(annotations=_hints(read_only=True))
     def plan_poem(title: str, stanzas: list[list[str]], lang: str = "en") -> dict:
         """Estimate the video length and layout of a poem without rendering. Use it to check it fits in a Short (<= 58 s)."""
         t = plan(Poem(title=title, stanzas=stanzas, lang=lang))
         return {"seconds": round(t["seconds"], 1), "pages": len(t["pages"]), "font_size": t["font_size"], "fits_short": t["seconds"] <= 58}
 
-    @mcp.tool()
+    # writes (or overwrites) output_path, never deletes anything else
+    @mcp.tool(annotations=_hints(read_only=False, destructive=True))
     def render_poem(title: str, stanzas: list[list[str]], output_path: str, author: str = "", lang: str = "en",
                     credit: list[str] | None = None, music: bool = True, seed: str = "") -> str:
         """Render a poem or quote to a vertical 1080x1920 MP4 with original ambient music. `lang` ur/ar/fa/he renders right to left.
@@ -42,12 +49,12 @@ def build_server():
         poem = Poem(title=title, stanzas=stanzas, author=author, lang=lang, credit=credit or [])
         return str(render(poem, Path(output_path).expanduser(), music=music, seed=seed or None))
 
-    @mcp.tool()
+    @mcp.tool(annotations=_hints(read_only=False, destructive=True))
     def make_music_bed(output_path: str, seconds: float = 30.0, seed: str = "versereel", db: float = -7.0) -> str:
         """Synthesise royalty-free ambient music (WAV). Nothing sampled, nothing to license. Same seed, same piece."""
         return str(write_bed(Path(output_path).expanduser(), seconds, seed, db))
 
-    @mcp.tool()
+    @mcp.tool(annotations=_hints(read_only=True, open_world=True))
     def fetch_poem(title: str, lang: str = "en") -> dict:
         """Fetch a poem from Wikisource. Returns stanzas, url and a credit line. Check the author's public-domain status before publishing."""
         from .sources import fetch_wikisource

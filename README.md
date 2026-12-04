@@ -8,6 +8,7 @@ Turn a poem or quote into a calm, text-only vertical video (Shorts, Reels, TikTo
 - Pure Python plus `ffmpeg`. No GPU, no API keys, no network (except the optional Wikisource fetch).
 
 [![versereel MCP server](https://glama.ai/mcp/servers/ali-saad-khan/versereel/badges/score.svg)](https://glama.ai/mcp/servers/ali-saad-khan/versereel)
+[![M8ven Score](https://m8ven.ai/badge/mcp/ali-saad-khan/versereel)](https://m8ven.ai/mcp/ali-saad-khan/versereel?s=readme)
 
 Listed in the [Awesome MCP Servers directory](https://mcpservers.org/servers/ali-saad-khan/versereel) and on [Glama](https://glama.ai/mcp/servers/ali-saad-khan/versereel). Case study: [saadconsulting.tech/projects/versereel-poem-video-toolkit](https://saadconsulting.tech/projects/versereel-poem-video-toolkit).
 

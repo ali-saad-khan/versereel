@@ -70,3 +70,54 @@ def test_html_to_poem_text_stanzas_and_dropcap():
     html = ('<div class="poem">\n<p><style>.x{}</style>HOPE is the thing <br />\nThat perches here, <br />\n</p>\n'
             '<p>And sings a tune <br />\nAnd never stops <br />\n</p>\n</div>')
     assert html_to_poem_text(html) == "Hope is the thing\nThat perches here,\n\nAnd sings a tune\nAnd never stops"
+
+
+# --- MCP server -----------------------------------------------------------
+
+EXPECTED_TOOLS = {"check_environment", "plan_poem", "render_poem", "make_music_bed", "fetch_poem"}
+HINTS = {"readOnlyHint", "destructiveHint", "idempotentHint", "openWorldHint"}
+
+
+def _server_tools():
+    pytest.importorskip("mcp")
+    import asyncio
+    from versereel.mcp_server import build_server
+    srv = build_server()
+    lister = getattr(srv, "list_tools", None) or srv._tool_manager.list_tools
+    res = lister()
+    if asyncio.iscoroutine(res):
+        res = asyncio.run(res)
+    return {t.name: t for t in res}
+
+
+def test_mcp_server_exposes_all_tools_with_all_four_hints():
+    tools = _server_tools()
+    assert set(tools) == EXPECTED_TOOLS
+    for name, t in tools.items():
+        ann = t.annotations
+        assert ann is not None, name
+        dumped = ann.model_dump(by_alias=True) if hasattr(ann, "model_dump") else dict(ann)
+        for h in HINTS:
+            assert isinstance(dumped.get(h), bool), f"{name} missing {h}"
+
+
+def test_mcp_check_environment_and_plan_poem_tools():
+    pytest.importorskip("mcp")
+    from versereel.mcp_server import build_server
+    import asyncio
+    srv = build_server()
+
+    def call(name, args):
+        r = srv.call_tool(name, args)
+        return asyncio.run(r) if asyncio.iscoroutine(r) else r
+
+    env = call("check_environment", {})
+    assert env is not None
+    p = call("plan_poem", {"title": "T", "stanzas": [["one", "two"]]})
+    assert p is not None
+
+
+def test_mcp_render_make_music_and_fetch_tools_are_registered_callables():
+    tools = _server_tools()
+    for name in ("render_poem", "make_music_bed", "fetch_poem"):
+        assert tools[name].description
